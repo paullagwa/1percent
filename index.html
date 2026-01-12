@@ -1,0 +1,1285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The 1% Club - Performance Optimisation & Longevity Coaching</title>
+    <meta name="description" content="Elite performance optimisation coaching for strength, longevity and human performance. Evidence-based systems for sustainable high performance and healthspan.">
+    
+    <!-- STANDALONE VERSION - All styles and scripts embedded for easy sharing -->
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ==========================================
+           CSS CUSTOM PROPERTIES & DESIGN TOKENS
+           ========================================== */
+        :root {
+            /* Colors - Green & White Theme */
+            --color-primary-green: #00FF00;
+            --color-neon-green: #39FF14;
+            --color-dark-green: #00CC00;
+            --color-black: #000000;
+            --color-near-black: #0A0A0A;
+            --color-white: #FFFFFF;
+            --color-gray-100: #F5F5F5;
+            --color-gray-200: #E5E5E5;
+            --color-gray-300: #D4D4D4;
+            --color-gray-700: #404040;
+            --color-gray-800: #262626;
+            --color-gray-900: #171717;
+            
+            /* Typography */
+            --font-display: 'Space Grotesk', system-ui, sans-serif;
+            --font-body: 'Manrope', system-ui, sans-serif;
+            
+            /* Spacing */
+            --space-xs: 0.5rem;
+            --space-sm: 1rem;
+            --space-md: 1.5rem;
+            --space-lg: 2rem;
+            --space-xl: 3rem;
+            --space-2xl: 4rem;
+            --space-3xl: 6rem;
+            
+            /* Layout */
+            --container-width: 1200px;
+            --container-padding: 2rem;
+            --section-padding: 6rem 0;
+            
+            /* Effects */
+            --transition-fast: 0.2s ease;
+            --transition-normal: 0.3s ease;
+            --transition-slow: 0.5s ease;
+            --shadow-sm: 0 2px 8px rgba(0, 255, 0, 0.1);
+            --shadow-md: 0 4px 16px rgba(0, 255, 0, 0.15);
+            --shadow-lg: 0 8px 32px rgba(0, 255, 0, 0.2);
+            --glow-green: 0 0 20px rgba(0, 255, 0, 0.3);
+        }
+
+        /* ==========================================
+           RESET & BASE STYLES
+           ========================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--color-black);
+            color: var(--color-white);
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            overflow-x: hidden;
+        }
+
+        /* ==========================================
+           TYPOGRAPHY
+           ========================================== */
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--font-display);
+            font-weight: 700;
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+            color: var(--color-white);
+        }
+
+        h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            margin-bottom: var(--space-lg);
+        }
+
+        h2 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            margin-bottom: var(--space-md);
+        }
+
+        h3 {
+            font-size: clamp(1.5rem, 3vw, 2rem);
+            margin-bottom: var(--space-md);
+        }
+
+        p {
+            font-size: 1.125rem;
+            line-height: 1.8;
+            margin-bottom: var(--space-md);
+            color: var(--color-gray-200);
+        }
+
+        a {
+            color: var(--color-neon-green);
+            text-decoration: none;
+            transition: var(--transition-fast);
+        }
+
+        a:hover {
+            color: var(--color-primary-green);
+        }
+
+        /* ==========================================
+           CONTAINER & LAYOUT
+           ========================================== */
+        .container {
+            max-width: var(--container-width);
+            margin: 0 auto;
+            padding: 0 var(--container-padding);
+        }
+
+        .section {
+            padding: var(--section-padding);
+            position: relative;
+        }
+
+        /* ==========================================
+           NAVIGATION
+           ========================================== */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background-color: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 0;
+            border-bottom: 1px solid rgba(0, 255, 0, 0.1);
+            transition: transform var(--transition-normal);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            height: 50px;
+        }
+
+        .logo img {
+            height: 100%;
+            width: auto;
+            object-fit: contain;
+        }
+
+        /* Fallback text logo if image not available */
+        .logo-text {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        .logo-text .number {
+            color: var(--color-neon-green);
+        }
+
+        .logo-text .club {
+            color: var(--color-white);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: var(--space-lg);
+            list-style: none;
+        }
+
+        .nav-link {
+            color: var(--color-white);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: var(--transition-fast);
+        }
+
+        .nav-link:hover {
+            color: var(--color-neon-green);
+        }
+
+        .nav-cta {
+            background: linear-gradient(135deg, var(--color-neon-green), var(--color-primary-green));
+            color: var(--color-black);
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: var(--transition-normal);
+            box-shadow: var(--glow-green);
+        }
+
+        .nav-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 30px rgba(0, 255, 0, 0.5);
+            color: var(--color-black);
+        }
+
+        /* ==========================================
+           HERO SECTION
+           ========================================== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            padding-top: 140px; /* Account for banner (111px) + nav (68px) */
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 50%;
+            height: 50%;
+            /* Replace 'LOGO-PATH-HERE' with your actual logo path */
+            background-image: url('LOGO-PATH-HERE');
+            background-size: contain;
+            background-position: center;
+            background-repeat: no-repeat;
+            opacity: 0.05;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 100%;
+            background: radial-gradient(circle at 50% 50%, rgba(0, 255, 0, 0.15), transparent 70%);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+        }
+
+        .hero-eyebrow {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--color-neon-green);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: var(--space-sm);
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .hero-title {
+            animation: fadeInUp 0.6s ease-out 0.1s both;
+        }
+
+        .hero-title .highlight {
+            background: linear-gradient(135deg, var(--color-neon-green), var(--color-primary-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-description {
+            font-size: 1.25rem;
+            line-height: 1.8;
+            color: var(--color-gray-200);
+            margin-bottom: var(--space-xl);
+            max-width: 700px;
+            animation: fadeInUp 0.6s ease-out 0.2s both;
+        }
+
+        .hero-cta-group {
+            display: flex;
+            gap: var(--space-md);
+            flex-wrap: wrap;
+            animation: fadeInUp 0.6s ease-out 0.3s both;
+        }
+
+        /* ==========================================
+           BUTTONS
+           ========================================== */
+        .btn {
+            display: inline-block;
+            padding: 1rem 2rem;
+            font-family: var(--font-display);
+            font-weight: 600;
+            font-size: 1rem;
+            border-radius: 8px;
+            transition: var(--transition-normal);
+            cursor: pointer;
+            border: none;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--color-neon-green), var(--color-primary-green));
+            color: var(--color-black);
+            box-shadow: var(--glow-green);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 40px rgba(0, 255, 0, 0.6);
+            color: var(--color-black);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--color-white);
+            border: 2px solid var(--color-neon-green);
+        }
+
+        .btn-secondary:hover {
+            background: var(--color-neon-green);
+            color: var(--color-black);
+            transform: translateY(-3px);
+        }
+
+        /* ==========================================
+           WHO WE WORK WITH SECTION
+           ========================================== */
+        .who-section {
+            background: linear-gradient(180deg, var(--color-black) 0%, var(--color-near-black) 100%);
+        }
+
+        .who-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: var(--space-lg);
+            margin-top: var(--space-xl);
+        }
+
+        .who-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(0, 255, 0, 0.1);
+            border-radius: 12px;
+            padding: var(--space-lg);
+            transition: var(--transition-normal);
+        }
+
+        .who-card:hover {
+            border-color: var(--color-neon-green);
+            transform: translateY(-5px);
+            box-shadow: var(--glow-green);
+        }
+
+        .who-card h3 {
+            color: var(--color-neon-green);
+            font-size: 1.5rem;
+            margin-bottom: var(--space-sm);
+        }
+
+        .who-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .who-list li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+            color: var(--color-gray-200);
+        }
+
+        .who-list li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--color-neon-green);
+        }
+
+        /* ==========================================
+           APPROACH SECTION
+           ========================================== */
+        .approach-section {
+            background: var(--color-near-black);
+        }
+
+        .approach-intro {
+            max-width: 800px;
+            margin: 0 auto var(--space-2xl);
+            text-align: center;
+        }
+
+        .approach-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--space-md);
+            margin-top: var(--space-xl);
+        }
+
+        .approach-item {
+            background: rgba(255, 255, 255, 0.03);
+            padding: var(--space-lg);
+            border-radius: 12px;
+            border: 1px solid rgba(0, 255, 0, 0.1);
+            transition: var(--transition-normal);
+        }
+
+        .approach-item:hover {
+            border-color: var(--color-neon-green);
+            transform: translateY(-5px);
+        }
+
+        .approach-item h4 {
+            color: var(--color-neon-green);
+            margin-bottom: var(--space-sm);
+            font-size: 1.1rem;
+        }
+
+        .approach-item p {
+            font-size: 1rem;
+            margin-bottom: 0;
+        }
+
+        /* ==========================================
+           PROCESS SECTION
+           ========================================== */
+        .process-section {
+            background: linear-gradient(180deg, var(--color-near-black) 0%, var(--color-black) 100%);
+        }
+
+        .process-steps {
+            display: grid;
+            gap: var(--space-xl);
+            margin-top: var(--space-2xl);
+        }
+
+        .process-step {
+            display: grid;
+            grid-template-columns: 100px 1fr;
+            gap: var(--space-lg);
+            padding: var(--space-xl);
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 16px;
+            border: 1px solid rgba(0, 255, 0, 0.1);
+            transition: var(--transition-normal);
+        }
+
+        .process-step:hover {
+            border-color: var(--color-neon-green);
+            box-shadow: var(--glow-green);
+        }
+
+        .step-number {
+            font-family: var(--font-display);
+            font-size: 4rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--color-neon-green), var(--color-primary-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1;
+        }
+
+        .step-content h3 {
+            color: var(--color-white);
+            margin-bottom: var(--space-sm);
+        }
+
+        .step-content p {
+            margin-bottom: 0;
+        }
+
+        /* ==========================================
+           BENEFITS SECTION
+           ========================================== */
+        .benefits-section {
+            background: var(--color-black);
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--space-lg);
+            margin-top: var(--space-xl);
+        }
+
+        .benefit-card {
+            background: rgba(0, 255, 0, 0.05);
+            padding: var(--space-xl);
+            border-radius: 12px;
+            border: 1px solid rgba(0, 255, 0, 0.2);
+            transition: var(--transition-normal);
+        }
+
+        .benefit-card:hover {
+            background: rgba(0, 255, 0, 0.08);
+            border-color: var(--color-neon-green);
+            transform: translateY(-5px);
+        }
+
+        .benefit-icon {
+            font-size: 2.5rem;
+            margin-bottom: var(--space-md);
+        }
+
+        .benefit-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: var(--space-sm);
+        }
+
+        /* ==========================================
+           BIOHACKING SECTION
+           ========================================== */
+        .biohacking-section {
+            background: linear-gradient(180deg, var(--color-black) 0%, var(--color-near-black) 100%);
+        }
+
+        .biohacking-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .biohacking-highlight {
+            background: rgba(0, 255, 0, 0.05);
+            border-left: 4px solid var(--color-neon-green);
+            padding: var(--space-lg);
+            margin: var(--space-xl) 0;
+            border-radius: 8px;
+        }
+
+        .biohacking-highlight p {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--color-neon-green);
+            margin-bottom: 0;
+        }
+
+        /* ==========================================
+           TESTIMONIALS SECTION
+           ========================================== */
+        .testimonials-section {
+            background: var(--color-near-black);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: var(--space-xl);
+            margin-top: var(--space-xl);
+        }
+
+        .testimonial-card {
+            background: rgba(255, 255, 255, 0.03);
+            padding: var(--space-xl);
+            border-radius: 12px;
+            border: 1px solid rgba(0, 255, 0, 0.1);
+            transition: var(--transition-normal);
+        }
+
+        .testimonial-card:hover {
+            border-color: var(--color-neon-green);
+            box-shadow: var(--glow-green);
+        }
+
+        .testimonial-quote {
+            font-size: 1.125rem;
+            font-style: italic;
+            color: var(--color-gray-100);
+            margin-bottom: var(--space-md);
+            line-height: 1.8;
+        }
+
+        .testimonial-author {
+            font-weight: 600;
+            color: var(--color-neon-green);
+        }
+
+        .testimonial-role {
+            font-size: 0.95rem;
+            color: var(--color-gray-300);
+        }
+
+        /* ==========================================
+           CTA SECTION
+           ========================================== */
+        .cta-section {
+            background: linear-gradient(135deg, rgba(0, 255, 0, 0.1), rgba(0, 255, 0, 0.05));
+            text-align: center;
+        }
+
+        .cta-content {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .cta-section h2 {
+            font-size: clamp(2rem, 4vw, 3rem);
+        }
+
+        .cta-section p {
+            font-size: 1.2rem;
+            margin-bottom: var(--space-xl);
+        }
+
+        /* ==========================================
+           FOOTER
+           ========================================== */
+        .footer {
+            background: var(--color-black);
+            border-top: 1px solid rgba(0, 255, 0, 0.1);
+            padding: var(--space-2xl) 0 var(--space-lg);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--space-xl);
+            margin-bottom: var(--space-xl);
+        }
+
+        .footer-logo {
+            height: 80px;
+        }
+
+        .footer-logo img {
+            height: 100%;
+            width: auto;
+            object-fit: contain;
+        }
+
+        .footer-description {
+            color: var(--color-gray-300);
+            max-width: 400px;
+        }
+
+        .footer-links h4 {
+            color: var(--color-neon-green);
+            font-size: 1.1rem;
+            margin-bottom: var(--space-md);
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: var(--space-sm);
+        }
+
+        .footer-links a {
+            color: var(--color-gray-300);
+        }
+
+        .footer-links a:hover {
+            color: var(--color-neon-green);
+        }
+
+        /* FLX Link Hover Effect */
+        a.flx-link {
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+
+        a.flx-link:hover {
+            color: var(--color-primary-green) !important;
+            transform: translateY(-2px);
+            text-shadow: 0 0 20px rgba(0, 255, 0, 0.5);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: var(--space-lg);
+            border-top: 1px solid rgba(0, 255, 0, 0.1);
+            color: var(--color-gray-300);
+            font-size: 0.9rem;
+        }
+
+        /* ==========================================
+           ANIMATIONS
+           ========================================== */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in-up {
+            opacity: 0;
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+
+        /* ==========================================
+           RESPONSIVE DESIGN
+           ========================================== */
+        @media (max-width: 768px) {
+            :root {
+                --container-padding: 1.5rem;
+                --section-padding: 4rem 0;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .logo {
+                height: 40px;
+            }
+
+            .hero {
+                min-height: auto;
+                padding: 6rem 0;
+            }
+
+            .hero-cta-group {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                text-align: center;
+            }
+
+            .process-step {
+                grid-template-columns: 1fr;
+                gap: var(--space-md);
+            }
+
+            .step-number {
+                font-size: 3rem;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-logo {
+                height: 60px;
+            }
+        }
+
+        /* ==========================================
+           UTILITY CLASSES
+           ========================================== */
+        .text-center {
+            text-align: center;
+        }
+
+        .text-green {
+            color: var(--color-neon-green);
+        }
+
+        .mb-xl {
+            margin-bottom: var(--space-xl);
+        }
+
+        /* Accessibility: Respect reduced motion preferences */
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ==========================================
+         TOP LOGO BANNER
+         ========================================== -->
+    <div id="top-logo-banner" style="background: var(--color-black); border-bottom: 1px solid rgba(0, 255, 0, 0.1); padding: 1.5rem 0; text-align: center;">
+        <div class="container">
+            <div style="display: flex; justify-content: center; align-items: center; height: 80px;">
+                <!-- Replace 'LOGO-PATH-HERE' with your actual logo path -->
+                <img src="LOGO-PATH-HERE" alt="1% Club Logo" style="height: 100%; width: auto; object-fit: contain;" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <div class="logo-text" style="display: none; font-size: 2.5rem;">
+                    <span class="number">1%</span>
+                    <span class="club">CLUB</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         NAVIGATION
+         ========================================== -->
+    <nav class="nav">
+        <div class="container nav-container">
+            <div class="logo">
+                <!-- Replace 'LOGO-PATH-HERE' with your actual logo path -->
+                <img src="LOGO-PATH-HERE" alt="1% Club Logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <div class="logo-text" style="display: none;">
+                    <span class="number">1%</span>
+                    <span class="club">CLUB</span>
+                </div>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#who" class="nav-link">Who We Work With</a></li>
+                <li><a href="#approach" class="nav-link">Our Approach</a></li>
+                <li><a href="#process" class="nav-link">How It Works</a></li>
+                <li><a href="#results" class="nav-link">Results</a></li>
+                <li><a href="https://1percentclub.com.au/pages/enquiry-form" target="_blank" class="nav-cta">Start Assessment</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- ==========================================
+         HERO SECTION
+         ========================================== -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-eyebrow">The 1% Club</div>
+                <h1 class="hero-title">
+                    <span class="highlight">Elite Performance Optimisation</span> for Strength, Longevity & Human Performance
+                </h1>
+                <p class="hero-description">
+                    The 1% Club is a <strong>performance optimisation and longevity coaching system</strong> for people who want more from their body, mind, and life. We specialise in strength training, recovery optimisation, metabolic health, sleep optimisation, biohacking strategies, and long‑term human performance — all engineered into personalised systems that compound results over time.
+                </p>
+                <p class="hero-description">
+                    This is not generic fitness coaching. This is <strong>evidence‑based performance optimisation</strong> for those serious about longevity, resilience, and sustainable high performance.
+                </p>
+                <div class="hero-cta-group">
+                    <a href="https://1percentclub.com.au/pages/enquiry-form" target="_blank" class="btn btn-primary">Start Your Performance Assessment</a>
+                    <a href="#approach" class="btn btn-secondary">Learn How It Works</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         WHO WE WORK WITH SECTION
+         ========================================== -->
+    <section id="who" class="section who-section">
+        <div class="container">
+            <h2 class="text-center">Performance Optimisation Coaching — Who We Work With</h2>
+            <p class="text-center" style="max-width: 800px; margin: 0 auto var(--space-xl);">
+                The 1% Club works with individuals actively searching for performance optimisation coaching that delivers real, measurable results.
+            </p>
+            
+            <div class="who-grid">
+                <div class="who-card">
+                    <h3>You're Looking For</h3>
+                    <ul class="who-list">
+                        <li>Performance optimisation coaching</li>
+                        <li>Longevity and healthspan improvement</li>
+                        <li>Strength training with recovery optimisation</li>
+                        <li>Biohacking tools and protocols that actually work</li>
+                        <li>Sustainable fat loss and body recomposition</li>
+                        <li>Improved energy, focus, sleep, and resilience</li>
+                    </ul>
+                </div>
+
+                <div class="who-card">
+                    <h3>You Understand That</h3>
+                    <ul class="who-list">
+                        <li>Long‑term performance requires systems, not shortcuts</li>
+                        <li>Quality matters more than quick fixes</li>
+                        <li>Sustainable results compound over time</li>
+                        <li>Evidence-based approaches deliver real outcomes</li>
+                    </ul>
+                </div>
+
+                <div class="who-card">
+                    <h3>You Are</h3>
+                    <ul class="who-list">
+                        <li>Professionals and business owners</li>
+                        <li>Leaders and high performers</li>
+                        <li>People serious about measurable improvement</li>
+                        <li>Ready to invest in long-term performance</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: var(--space-2xl);">
+                <p style="font-size: 1.2rem; color: var(--color-gray-200);">
+                    If you're looking for trends or quick fixes, we're not the right fit.<br>
+                    If you're searching for <strong class="text-green">measurable performance improvement</strong>, you're in the right place.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         APPROACH SECTION
+         ========================================== -->
+    <section id="approach" class="section approach-section">
+        <div class="container">
+            <div class="approach-intro">
+                <h2>A Systems‑Based Approach to Human Performance</h2>
+                <p style="font-size: 1.2rem;">
+                    Most fitness and biohacking advice fails because it treats symptoms, not systems. At the 1% Club, we use a <strong class="text-green">systems‑based performance optimisation model</strong> that integrates every aspect of human performance.
+                </p>
+            </div>
+
+            <div class="approach-grid">
+                <div class="approach-item">
+                    <h4>Strength & Hypertrophy Training</h4>
+                    <p>Progressive overload protocols designed for sustainable muscle growth and functional strength.</p>
+                </div>
+
+                <div class="approach-item">
+                    <h4>Cardiovascular Capacity</h4>
+                    <p>Conditioning systems that enhance endurance, recovery capacity, and metabolic flexibility.</p>
+                </div>
+
+                <div class="approach-item">
+                    <h4>Nutrition for Metabolic Health</h4>
+                    <p>Evidence-based nutrition strategies for inflammation control and optimized body composition.</p>
+                </div>
+
+                <div class="approach-item">
+                    <h4>Recovery Optimisation</h4>
+                    <p>Sleep science, recovery protocols, and circadian rhythm management for peak performance.</p>
+                </div>
+
+                <div class="approach-item">
+                    <h4>Stress Management</h4>
+                    <p>Cognitive performance strategies and stress tolerance optimization for mental resilience.</p>
+                </div>
+
+                <div class="approach-item">
+                    <h4>Longevity‑Focused Habits</h4>
+                    <p>Protocols and lifestyle systems designed for sustainable healthspan and long-term performance.</p>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: var(--space-2xl);">
+                <p style="font-size: 1.2rem; color: var(--color-neon-green); font-weight: 600;">
+                    Every plan is personalised. Every variable has intent. Everything evolves as you adapt.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         PROCESS SECTION
+         ========================================== -->
+    <section id="process" class="section process-section">
+        <div class="container">
+            <h2 class="text-center">How Our Performance Optimisation System Works</h2>
+            <p class="text-center" style="max-width: 800px; margin: 0 auto var(--space-xl); font-size: 1.2rem;">
+                A proven 4-step system that transforms how you perform, recover, and sustain high performance over decades.
+            </p>
+
+            <div class="process-steps">
+                <div class="process-step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3>Performance Diagnostics & Baseline Assessment</h3>
+                        <p>
+                            We begin with a detailed assessment of your current performance, recovery capacity, lifestyle inputs, and health markers. This allows us to identify limiting factors affecting strength, energy, sleep, and long‑term resilience.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="process-step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3>Personalised Performance & Longevity Blueprint</h3>
+                        <p>
+                            Using your data, we design a tailored performance optimisation system that aligns training, nutrition, recovery, and biohacking tools into a cohesive structure built for sustainability and longevity.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="process-step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3>Execution, Coaching & Accountability</h3>
+                        <p>
+                            Clear weekly targets, structured programming, and ongoing coaching ensure consistent execution. Progress is tracked using meaningful metrics — not guesswork.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="process-step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h3>Ongoing Optimisation & Adaptation</h3>
+                        <p>
+                            Your system evolves as your body adapts. Load, recovery, nutrition, and lifestyle inputs are refined to support long‑term performance, injury prevention, and healthspan.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         BENEFITS SECTION
+         ========================================== -->
+    <section class="section benefits-section">
+        <div class="container">
+            <h2 class="text-center">Benefits of Performance Optimisation & Longevity Coaching</h2>
+            <p class="text-center" style="max-width: 800px; margin: 0 auto var(--space-xl); font-size: 1.2rem;">
+                Our focus is <strong class="text-green">long‑term performance and longevity</strong>, not short‑term transformations. Members commonly experience:
+            </p>
+
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-icon">💪</div>
+                    <h3>Increased Strength & Physical Capacity</h3>
+                    <p>Build sustainable muscle mass, functional strength, and physical resilience that lasts.</p>
+                </div>
+
+                <div class="benefit-card">
+                    <div class="benefit-icon">⚡</div>
+                    <h3>Faster Recovery & Reduced Inflammation</h3>
+                    <p>Optimize recovery systems to bounce back faster and perform consistently.</p>
+                </div>
+
+                <div class="benefit-card">
+                    <div class="benefit-icon">😴</div>
+                    <h3>Improved Sleep Quality</h3>
+                    <p>Master circadian rhythm regulation for deep, restorative sleep every night.</p>
+                </div>
+
+                <div class="benefit-card">
+                    <div class="benefit-icon">🔥</div>
+                    <h3>Stable Energy & Metabolic Health</h3>
+                    <p>Eliminate energy crashes and optimize metabolic function throughout the day.</p>
+                </div>
+
+                <div class="benefit-card">
+                    <div class="benefit-icon">🧠</div>
+                    <h3>Enhanced Focus & Cognitive Performance</h3>
+                    <p>Improve stress tolerance, mental clarity, and decision-making capacity.</p>
+                </div>
+
+                <div class="benefit-card">
+                    <div class="benefit-icon">📊</div>
+                    <h3>Sustainable Body Composition</h3>
+                    <p>Achieve and maintain optimal body composition without extreme measures.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         BIOHACKING SECTION
+         ========================================== -->
+    <section class="section biohacking-section">
+        <div class="container">
+            <div class="biohacking-content">
+                <h2>Biohacking Tools & Recovery Technology</h2>
+                <p style="font-size: 1.2rem;">
+                    Performance optimisation extends beyond training. The 1% Club integrates <strong class="text-green">evidence‑based biohacking tools</strong>, recovery technology, and environmental optimisation strategies — including sleep optimisation, light management, recovery modalities, and lifestyle protocols — where they add real value.
+                </p>
+
+                <div class="biohacking-highlight">
+                    <p>Nothing is included for novelty. Every tool supports performance, recovery, or longevity.</p>
+                </div>
+
+                <h3 style="margin-top: var(--space-2xl); margin-bottom: var(--space-md);">A Performance‑Driven Community</h3>
+                <p style="font-size: 1.125rem;">
+                    The 1% Club is a community built around <strong class="text-green">standards, accountability, and long‑term thinking</strong>. Members share a commitment to structure, discipline, and continual improvement — creating an environment that reinforces consistency and progress.
+                </p>
+                <p style="font-size: 1.2rem; font-weight: 600; color: var(--color-neon-green);">
+                    This community becomes a multiplier for results.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         TESTIMONIALS SECTION
+         ========================================== -->
+    <section id="results" class="section testimonials-section">
+        <div class="container">
+            <h2 class="text-center">Performance Optimisation Results</h2>
+            <p class="text-center" style="max-width: 800px; margin: 0 auto var(--space-xl); font-size: 1.2rem;">
+                Real results from members who've committed to the 1% Club system.
+            </p>
+
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <p class="testimonial-quote">
+                        "My strength, sleep, and energy improved dramatically once everything was aligned into a system."
+                    </p>
+                    <div class="testimonial-author">Member</div>
+                    <div class="testimonial-role">Performance Optimisation Coaching</div>
+                </div>
+
+                <div class="testimonial-card">
+                    <p class="testimonial-quote">
+                        "This is the first time I've followed a longevity‑focused plan that actually fits real life."
+                    </p>
+                    <div class="testimonial-author">Business Owner</div>
+                    <div class="testimonial-role">1% Club Member</div>
+                </div>
+
+                <div class="testimonial-card">
+                    <p class="testimonial-quote">
+                        "I stopped chasing biohacks and started building real performance."
+                    </p>
+                    <div class="testimonial-author">Executive</div>
+                    <div class="testimonial-role">1% Club Member</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         HOW TO JOIN SECTION
+         ========================================== -->
+    <section class="section cta-section">
+        <div class="container">
+            <div class="cta-content">
+                <h2>How to Join the 1% Club</h2>
+                <p>
+                    Entry into the 1% Club is intentional. Membership begins with a <strong class="text-green">Performance Readiness Assessment</strong> designed to determine whether performance optimisation coaching is the right next step for you.
+                </p>
+                <p>
+                    Those who qualify are invited to a <strong class="text-green">Performance Audit</strong>, where we outline your personalised optimisation roadmap.
+                </p>
+                <a href="https://1percentclub.com.au/pages/enquiry-form" target="_blank" class="btn btn-primary">Begin the Performance Readiness Assessment</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         PHILOSOPHY SECTION
+         ========================================== -->
+    <section class="section" style="background: var(--color-near-black); text-align: center;">
+        <div class="container">
+            <div style="max-width: 800px; margin: 0 auto;">
+                <h2>The 1% Club Philosophy on Performance & Longevity</h2>
+                <p style="font-size: 1.25rem; line-height: 1.8;">
+                    Longevity is not about doing less. It's about doing the right things consistently.
+                </p>
+                <p style="font-size: 1.25rem; line-height: 1.8;">
+                    The 1% Club exists to help people build <strong class="text-green">stronger bodies, resilient systems, and sustainable performance</strong> that lasts decades — not just seasons.
+                </p>
+                <p style="font-size: 1.3rem; font-weight: 600; color: var(--color-neon-green); margin-top: var(--space-xl);">
+                    This is performance optimisation for the long game.<br>
+                    This is longevity with intent.<br>
+                    This is the 1% Club.
+                </p>
+                <div style="margin-top: var(--space-2xl);">
+                    <a href="https://1percentclub.com.au/pages/enquiry-form" target="_blank" class="btn btn-primary">Apply for Performance Optimisation Coaching</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         FOOTER
+         ========================================== -->
+    <footer class="footer">
+        <div class="container">
+            <!-- Powered by FLX - Centered and Prominent -->
+            <div style="text-align: center; margin-bottom: 3rem; padding-bottom: 2rem; border-bottom: 1px solid rgba(0, 255, 0, 0.1);">
+                <p style="font-size: 1.2rem; color: var(--color-gray-300); margin-bottom: 0.5rem;">
+                    Powered by
+                </p>
+                <a href="https://flx.com.au" target="_blank" rel="noopener noreferrer" class="flx-link" style="color: var(--color-neon-green); font-weight: 700; font-size: 2rem; text-decoration: none; letter-spacing: 0.05em;">FLX</a>
+            </div>
+
+            <div class="footer-content">
+                <div>
+                    <div class="footer-logo">
+                        <!-- Replace 'LOGO-PATH-HERE' with your actual logo path -->
+                        <img src="LOGO-PATH-HERE" alt="1% Club Logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="logo-text" style="display: none;">
+                            <span class="number">1%</span>
+                            <span class="club">CLUB</span>
+                        </div>
+                    </div>
+                    <p class="footer-description">
+                        Elite performance optimisation and longevity coaching for those serious about sustainable high performance.
+                    </p>
+                </div>
+                <div class="footer-links">
+                    <h4>Get Started</h4>
+                    <ul>
+                        <li><a href="https://1percentclub.com.au/pages/enquiry-form" target="_blank">Performance Assessment</a></li>
+                        <li><a href="#approach">Our Approach</a></li>
+                        <li><a href="#process">How It Works</a></li>
+                        <li><a href="#results">Results</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 The 1% Club. All rights reserved. | Performance Optimisation & Longevity Coaching</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==========================================
+         JAVASCRIPT
+         ========================================== -->
+    <script>
+        // ==========================================
+        // INTERSECTION OBSERVER FOR FADE-IN ANIMATIONS
+        // ==========================================
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in-up');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all sections
+        document.querySelectorAll('.section').forEach(section => {
+            observer.observe(section);
+        });
+
+        // ==========================================
+        // SMOOTH SCROLL FOR ANCHOR LINKS
+        // ==========================================
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // ==========================================
+        // NAVBAR HIDE ON SCROLL DOWN
+        // ==========================================
+        let lastScroll = 0;
+        const nav = document.querySelector('.nav');
+
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.pageYOffset;
+            
+            if (currentScroll > lastScroll && currentScroll > 100) {
+                nav.style.transform = 'translateY(-100%)';
+            } else {
+                nav.style.transform = 'translateY(0)';
+            }
+            
+            lastScroll = currentScroll;
+        });
+    </script>
+</body>
+</html>
